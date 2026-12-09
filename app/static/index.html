@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Техподдержка «Складно»</title>
+  <link rel="stylesheet" href="/static/chat.css?v=7">
+  <script src="/static/chat.js?v=7" defer></script>
+  <script src="/static/knowledge.js?v=8" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/" aria-label="Складно — начать новый диалог">
+        <span class="brand-mark" aria-hidden="true">С</span>
+        <span><strong>Складно</strong><span class="brand-caption">Складской учёт</span></span>
+      </a>
+      <span class="health" id="health" role="status">Проверяем базу знаний…</span>
+    </div>
+  </header>
+  <main class="app">
+    <div class="intro">
+      <h1>Техподдержка</h1>
+      <p class="lead">Ответы по документации «Складно» с указанием разделов и версий.</p>
+    </div>
+    <!-- knowledge-start -->
+    <details class="knowledge-panel diagnostics">
+      <summary>Управление базой знаний</summary>
+      <div class="knowledge-body">
+        <form id="document-form" class="document-form">
+          <label>Документ
+            <select id="document-target"><option value="">Добавить новую инструкцию</option></select>
+          </label>
+          <label>Файл Markdown
+            <input id="document-file" type="file" accept=".md,text/markdown" required>
+          </label>
+          <button type="submit" id="document-upload">Загрузить</button>
+          <button type="button" id="document-remove" disabled>Удалить выбранный документ</button>
+        </form>
+        <div class="knowledge-actions">
+          <button type="button" id="reindex" disabled>Переиндексировать</button>
+          <p id="knowledge-pending"></p>
+        </div>
+        <p id="knowledge-status" role="status" aria-live="polite"></p>
+      </div>
+    </details>
+    <!-- knowledge-end -->
+    <section class="conversation" aria-label="Чат с техподдержкой">
+      <div class="conversation-heading">
+        <h2>Диалог</h2>
+        <span>Каждый вопрос рассматривается отдельно</span>
+      </div>
+      <div class="messages" id="messages" role="log" aria-label="Сообщения" aria-live="polite" aria-relevant="additions text">
+        <div class="empty-state" id="empty-state">
+          <div class="empty-symbol" aria-hidden="true">?</div>
+          <h3>Что хотите узнать?</h3>
+          <p>Задайте вопрос своими словами. Под ответом вы увидите источники, а в диагностике — найденные фрагменты.</p>
+          <div class="examples" aria-label="Примеры вопросов">
+            <button type="button" class="example" data-question="Сколько стоит «Старт» и что входит?">Что входит в «Старт»? <span aria-hidden="true">↗</span></button>
+            <button type="button" class="example" data-question="Выдаёт STK-422. Как это отключить?">Ошибка STK-422 <span aria-hidden="true">↗</span></button>
+            <button type="button" class="example" data-question="Есть ли у вас интеграция с 1С?">Интеграция с 1С <span aria-hidden="true">↗</span></button>
+          </div>
+        </div>
+      </div>
+      <form class="composer" id="question-form" novalidate>
+        <label for="question">Ваш вопрос</label>
+        <div class="input-row">
+          <textarea id="question" name="question" rows="2" maxlength="2000" placeholder="Например: что означает ошибка IMP-204?" aria-describedby="composer-help composer-error" required></textarea>
+          <button type="submit" class="send" id="send" disabled><span id="send-label">Отправить</span><span aria-hidden="true">↑</span></button>
+        </div>
+        <div class="composer-meta"><span id="composer-help">Enter — отправить · Shift+Enter — новая строка</span><span id="counter">0 / 2000</span></div>
+        <p class="composer-error" id="composer-error" role="alert" hidden></p>
+      </form>
+    </section>
+    <p class="privacy">Переписка остаётся в этом окне до обновления страницы. Предыдущие сообщения не передаются модели.</p>
+    <noscript><p class="noscript">Для работы чата включите JavaScript в браузере.</p></noscript>
+  </main>
+</body>
+</html>
