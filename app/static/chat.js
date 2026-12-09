@@ -109,12 +109,39 @@ function renderDiagnostics(data) {
   return details;
 }
 
+function renderCopyAction(data) {
+  const actions = node("div", "answer-actions");
+  const button = node("button", "copy-answer", "Копировать");
+  button.type = "button";
+  button.setAttribute("aria-live", "polite");
+  const error = node("span", "copy-error");
+  error.setAttribute("role", "status");
+  let resetTimer;
+  button.addEventListener("click", async () => {
+    clearTimeout(resetTimer);
+    error.textContent = "";
+    button.disabled = true;
+    button.textContent = "Копировать";
+    try {
+      await navigator.clipboard.writeText(formatAnswerForClipboard(data));
+      button.textContent = "Скопировано";
+      resetTimer = setTimeout(() => { button.textContent = "Копировать"; }, 2000);
+    } catch {
+      error.textContent = "Не удалось скопировать. Разрешите доступ к буферу обмена или выделите текст вручную.";
+    } finally {
+      button.disabled = false;
+    }
+  });
+  actions.append(button, error);
+  return actions;
+}
+
 function renderAnswer(data) {
   const response = node("div", `response ${data.status === "not_found" ? "not-found" : "answered"}`);
   const header = node("div", "response-header");
   header.append(node("span", "assistant-label", "Складно"));
   header.append(node("span", "status-badge", data.status === "not_found" ? "Нет информации в документах" : "Ответ по документам"));
-  response.append(header, node("p", "answer-text", data.answer), renderSources(data.sources));
+  response.append(header, node("p", "answer-text", data.answer), renderCopyAction(data), renderSources(data.sources));
   const diagnostics = renderDiagnostics(data);
   if (diagnostics) response.append(diagnostics);
   return response;

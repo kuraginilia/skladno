@@ -60,6 +60,11 @@ h1 { margin: 0; font-size: clamp(26px, 3.2vw, 36px); font-weight: 620; line-heig
 .source-meta { color: var(--muted); font-size: 12px; margin: 5px 0 8px; overflow-wrap: anywhere; white-space: pre-wrap; }
 .source-text { margin: 8px 0 14px; padding: 14px 16px; max-height: 320px; overflow: auto; border: 1px solid var(--line); border-radius: 8px; background: #f6f9f8; font: 14px/1.65 "Segoe UI", system-ui, sans-serif; white-space: pre-wrap; overflow-wrap: anywhere; }
 .no-sources { margin: 0; font-size: 14px; color: #806b4e; }
+.answer-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 12px; }
+.copy-answer { min-width: 116px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 6px; background: white; color: var(--teal); font-size: 13px; font-weight: 600; }
+.copy-answer:hover:not(:disabled) { background: #f0f7f3; border-color: #87afa3; }
+.copy-answer:disabled { opacity: .6; }
+.copy-error { color: #a13e32; font-size: 13px; }
 .diagnostics { border: 1px solid var(--line); border-radius: 9px; margin-top: 18px; background: #fff; }
 .diagnostics > summary { cursor: pointer; padding: 11px 14px; display: flex; align-items: center; gap: 10px; list-style: none; font-size: 13px; font-weight: 600; color: #4a6273; }
 .diagnostics > summary::-webkit-details-marker { display: none; }

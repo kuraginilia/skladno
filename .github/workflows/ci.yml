@@ -1,0 +1,42 @@
+name: Skladno CI
+
+on:
+  push:
+    branches: [main, 'feature/*']
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      OPENAI_API_KEY: ''
+      SKLADNO_DEMO_MODE: '0'
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version-file: .python-version
+      - name: Install Vercel and test dependencies
+        # Существующие тесты локальной индексации требуют Chroma и httpx.
+        run: python -m pip install -r requirements.txt -r requirements-local.txt
+      - name: Python tests
+        run: python -m unittest discover -s tests
+      - name: Set up Node.js LTS
+        uses: actions/setup-node@v7
+        with:
+          node-version: 'lts/*'
+      - name: JavaScript tests
+        run: node --test tests/copy-answer.test.js
+      - name: Check demo build
+        env:
+          SKLADNO_DEMO_MODE: '1'
+        run: |
+          python -m compileall app
+          python -c "from app.main import app; import sys; assert app.title; assert 'chromadb' not in sys.modules; print('FastAPI demo import OK')"
