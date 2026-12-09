@@ -8,7 +8,7 @@ const source = { document_title: "API и SDK", section_path: "Лимиты за�
 
 test("ответ с одним источником", () => {
   assert.equal(formatAnswerForClipboard({ status: "answered", answer: "60 запросов в минуту.", sources: [source] }),
-    "60 запросов в минуту.\n\nИсточники:\n- API и SDK → Лимиты запросов (API v2, ред. 2.1)");
+    "60 запросов в минуту.\n\nИсточник:\n- API и SDK → Лимиты запросов (API v2, ред. 2.1)");
 });
 
 test("несколько источников сохраняют порядок", () => {
